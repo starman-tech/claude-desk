@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.pyc
+
+# Profils de navigateur et journaux (données locales, pas du code)
+profile/
+old-web/profile/
+*.log

@@ -1,0 +1,186 @@
+/* Claude Desk — couleurs « Lagon » (celles de la carte du bureau) par-dessus libadwaita */
+@define-color desk_blue #1f9cc4;
+@define-color desk_green #81C995;
+@define-color desk_yellow #FBC02D;
+@define-color desk_purple #c792ea;
+@define-color desk_red #e5534b;
+@define-color desk_orange #f0883e;
+@define-color desk_grey #8a8fa3;
+@define-color accent_bg_color #1f9cc4;
+@define-color accent_color #3fb2d8;
+@define-color accent_fg_color #ffffff;
+
+/* Claude Desk — style sobre, basé sur les couleurs du système (libadwaita) */
+
+.dot { min-width: 8px; min-height: 8px; border-radius: 99px; background: alpha(currentColor, 0.28); }
+.dot.running { background: @accent_bg_color; box-shadow: 0 0 0 3px alpha(@accent_bg_color, 0.25); }
+.dot.waiting { background: @warning_color; box-shadow: 0 0 0 3px alpha(@warning_color, 0.3); }
+.dot.error { background: @error_color; }
+.dot.done { background: @success_color; }
+@keyframes dotpulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+.navigation-sidebar row.current { background: alpha(currentColor, 0.1); }
+.navigation-sidebar row { min-height: 34px; }
+.rowbtn { min-width: 24px; min-height: 24px; padding: 0; opacity: 0.55; }
+.rowbtn:hover { opacity: 1; }
+.badge { border-radius: 99px; padding: 0 7px; font-size: 0.8em; font-weight: bold; min-width: 10px; background: alpha(currentColor, 0.1); }
+.badge.accent { background: @accent_bg_color; color: @accent_fg_color; }
+.badge.warning { background: @warning_bg_color; color: @warning_fg_color; }
+.sidefoot { font-size: 0.95em; }
+
+/* messages */
+.bubble { background: alpha(currentColor, 0.07); border-radius: 14px 14px 4px 14px; padding: 9px 13px; }
+.thumb { border-radius: 8px; }
+.chip { background: alpha(currentColor, 0.07); border-radius: 7px; padding: 3px 4px 3px 9px; }
+.tiny { min-width: 20px; min-height: 20px; padding: 0; }
+.md label { line-height: 1.35; }
+.mdhead { margin-top: 6px; }
+.quote { border-left: 3px solid alpha(currentColor, 0.2); padding-left: 12px; opacity: 0.85; }
+.codeblock { background: alpha(currentColor, 0.05); border: 1px solid alpha(currentColor, 0.08); border-radius: 9px; }
+.codehead { padding: 2px 4px 0 12px; }
+.codetext { padding: 2px 14px 12px 14px; font-size: 0.92em; }
+.mdtable { border: 1px solid alpha(currentColor, 0.12); border-radius: 6px; }
+.mdtable .cell { padding: 5px 10px; border-right: 1px solid alpha(currentColor, 0.08); border-bottom: 1px solid alpha(currentColor, 0.08); }
+.mdtable .cell.head { background: alpha(currentColor, 0.05); }
+
+.toolgroup { padding: 0; }
+.toolhead { padding: 7px 12px; border-radius: 12px; font-weight: normal; }
+.toollist { background: transparent; border-top: 1px solid alpha(currentColor, 0.08); padding: 4px 0; }
+.toollist row { padding: 0; border-radius: 0; }
+.toolrow { padding: 5px 14px; font-size: 0.93em; }
+.tooldetail { margin: 0 14px 8px 38px; padding: 8px 10px; border-radius: 7px; background: alpha(currentColor, 0.05); font-size: 0.85em; opacity: 0.85; }
+
+.agentcard { padding: 12px 14px; }
+.tag { font-size: 0.8em; background: alpha(currentColor, 0.08); border-radius: 5px; padding: 1px 6px; }
+
+progressbar.thin > trough, progressbar.thin > trough > progress { min-height: 4px; border-radius: 99px; }
+progressbar.success > trough > progress { background: @success_color; }
+progressbar.error > trough > progress { background: @error_color; }
+progressbar.stopped > trough > progress { background: alpha(currentColor, 0.3); }
+
+.perm { background: alpha(@warning_color, 0.08); border: 1px solid alpha(@warning_color, 0.45); border-radius: 12px; padding: 14px 16px; }
+.permcmd { background: @card_bg_color; border-radius: 8px; padding: 9px 11px; font-size: 0.9em; }
+.planbox { background: @card_bg_color; border-radius: 8px; padding: 12px 14px; }
+.permdone { padding: 0 2px; }
+.errorbox { background: alpha(@error_color, 0.08); border-radius: 10px; padding: 10px 12px; }
+.working { padding: 2px 2px; }
+.suggestion { padding: 10px 14px; font-weight: normal; }
+
+/* saisie */
+.composer { padding: 6px 8px 8px 12px; border-radius: 14px; }
+.composer-text, .composer-text text { background: transparent; }
+.composer .placeholder { margin-top: 6px; }
+.composer dropdown > button { padding: 2px 8px; min-height: 28px; font-size: 0.93em; }
+.composer dropdown.error > button { color: @error_color; }
+
+/* vue d'ensemble */
+.stat { padding: 14px 16px; }
+.stat-num { font-size: 1.9em; font-weight: 800; }
+.sessioncard { padding: 14px 16px; font-weight: normal; }
+.sessioncard.waiting { box-shadow: inset 0 0 0 1px alpha(@warning_color, 0.5); }
+.padded { padding: 14px; }
+
+/* --- v3 : sélecteurs, autocomplétion, diffs, réflexion, mini-interfaces --- */
+.picker { padding: 2px 8px; min-height: 28px; font-size: 0.93em; font-weight: normal; }
+.picker.danger, .picker.danger label { color: @error_color; }
+.pophead { margin: 2px 4px 0 4px; }
+.modelname { font-weight: 600; }
+.sep-above { border-top: 1px solid alpha(currentColor, 0.12); }
+popover.completer > contents { padding: 4px; }
+popover.completer row { border-radius: 6px; }
+popover.completer row:selected { background: alpha(@accent_bg_color, 0.25); }
+
+.diffview { border-top: 1px solid alpha(currentColor, 0.08); border-radius: 0 0 12px 12px; }
+.difftext, .difftext text { background: transparent; font-size: 0.88em; }
+.editcard { padding: 0; }
+.edithead { padding: 2px 6px 2px 2px; }
+.edithead > button { padding: 6px 10px; font-weight: normal; border-radius: 10px; }
+.perm .diffview { border: 1px solid alpha(currentColor, 0.1); border-radius: 8px; background: @card_bg_color; }
+
+.thinking { margin: -4px 0; }
+.thinkhead { padding: 2px 6px; font-weight: normal; min-height: 24px; }
+.thinktext { font-style: italic; padding: 4px 10px 6px 30px; font-size: 0.93em; }
+
+.uiform { padding: 16px 18px; }
+.uistat { background: alpha(currentColor, 0.05); border-radius: 10px; padding: 10px 12px; }
+button.choice { padding: 4px 12px; font-weight: normal; border-radius: 99px; }
+.uitext { border: 1px solid alpha(currentColor, 0.15); border-radius: 8px; padding: 6px; }
+.mdimage { margin: 2px 0; }
+button.imagebtn { padding: 0; border-radius: 10px; }
+button.imagebtn picture { border-radius: 10px; }
+
+.welcome .title-2 { margin-top: 6px; }
+.resultline button.tiny { min-height: 22px; min-width: 22px; padding: 0; opacity: 0.6; }
+.resultline button.tiny:hover { opacity: 1; }
+.composer .placeholder { margin-top: 6px; margin-right: 8px; }
+
+/* --- v4 : couleurs --- */
+.bubble { background: alpha(@accent_bg_color, 0.14); }
+.navigation-sidebar row.current { background: alpha(@accent_bg_color, 0.18); }
+.stat-num { color: @accent_color; }
+.stat:nth-child(2) .stat-num { color: @desk_yellow; }
+.stat-num.warning { color: @warning_color; }
+.cat-read, .cat-search { color: @desk_blue; }
+.cat-edit { color: @desk_orange; }
+.cat-write { color: @desk_green; }
+.cat-term { color: @desk_purple; }
+.cat-web { color: #4fc1c1; }
+.cat-plug, .cat-ask { color: @desk_yellow; }
+.cat-list, .cat-other { opacity: 0.7; }
+.thinkhead image { color: @desk_purple; }
+.composer:focus-within { box-shadow: inset 0 0 0 1px alpha(@accent_bg_color, 0.45); }
+.mdhead { color: @accent_color; }
+.welcome .title-2 { color: @accent_color; }
+
+/* carte des projets */
+.mapgroup { font-weight: 800; font-size: 1.15em; letter-spacing: 1px; }
+.mapcard { background: alpha(currentColor, 0.035); border-radius: 12px; padding: 10px 10px 8px 12px; min-width: 230px; }
+.maptitle { font-weight: 700; font-size: 1.08em; }
+.mapitem { padding: 1px 6px; min-height: 24px; border-radius: 7px; font-weight: normal; }
+.mapname { font-weight: 600; }
+label.g-0, .g-0 .maptitle { color: @desk_green; }
+label.g-1, .g-1 .maptitle { color: @accent_color; }
+label.g-2, .g-2 .maptitle { color: @desk_yellow; }
+label.g-4, .g-4 .maptitle { color: @desk_purple; }
+label.g-3, .g-3 .maptitle { color: @desk_grey; }
+.detect { background: alpha(@accent_bg_color, 0.1); border-radius: 8px; padding: 5px 10px; }
+
+/* galerie d'images du panneau */
+.galleryitem { padding: 0; border-radius: 8px; min-height: 74px; }
+.galleryitem picture { border-radius: 8px; }
+.gallerybadge { margin: 4px; padding: 3px; border-radius: 99px; background: alpha(black, 0.55); color: white; }
+.gallerybadge.how-regardee { background: alpha(@desk_blue, 0.9); }
+.gallerybadge.how-capture { background: alpha(@desk_purple, 0.9); }
+.gallerybadge.how-creee, .gallerybadge.how-commande { background: alpha(@desk_green, 0.85); }
+.gallerybadge.how-jointe { background: alpha(@desk_orange, 0.9); }
+
+/* mini-applis (```live) */
+.liveblock { padding: 0; }
+.livehead { padding: 4px 6px 2px 12px; }
+.liveview { background: transparent; border-radius: 0 0 12px 12px; }
+
+/* barre d'accès rapide */
+.quickbar button { min-height: 30px; border-radius: 9px; }
+.quickbar .q-blue { color: @desk_blue; } .quickbar .q-yellow { color: @desk_yellow; }
+.quickbar .q-purple { color: @desk_purple; } .quickbar .q-green { color: @desk_green; }
+.quickbar button:hover { background: alpha(currentColor, 0.12); }
+
+/* ouverture d'une conversation : squelette pendant le chargement, puis fondu */
+.building { opacity: 0; }
+.fadein { animation: fadein 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.skel { background: alpha(currentColor, 0.07); border-radius: 9px; animation: skel 900ms ease-in-out infinite alternate; }
+.skel-me { background: alpha(@accent_bg_color, 0.16); border-radius: 14px 14px 4px 14px; }
+.skel-ai { border-radius: 6px; }
+.skel-card { border-radius: 12px; }
+@keyframes skel { from { opacity: 0.45; } to { opacity: 1; } }
+
+/* copier le code */
+.codehead .copybtn { padding: 2px 10px; min-height: 26px; font-size: 0.88em; font-weight: normal; opacity: 0.75; }
+.codehead .copybtn:hover { opacity: 1; }
+.codehead .copybtn.copied { color: @desk_green; opacity: 1; }
+
+/* dictée */
+.micbtn.recording { color: @desk_red; }
+.micbtn.recording image { animation: micpulse 1s ease-in-out infinite; }
+@keyframes micpulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }

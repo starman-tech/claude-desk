@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Lanceur de Claude Desk : nettoie l'environnement hérité d'un snap (ex. terminal de VS Code)
+if [ -n "$SNAP" ] || [ -n "$GTK_EXE_PREFIX" ]; then
+  [ -n "$XDG_DATA_DIRS_VSCODE_SNAP_ORIG" ] && export XDG_DATA_DIRS="$XDG_DATA_DIRS_VSCODE_SNAP_ORIG"
+  [ -n "$XDG_CONFIG_DIRS_VSCODE_SNAP_ORIG" ] && export XDG_CONFIG_DIRS="$XDG_CONFIG_DIRS_VSCODE_SNAP_ORIG"
+  unset GTK_PATH GTK_EXE_PREFIX GSETTINGS_SCHEMA_DIR GIO_MODULE_DIR GTK_IM_MODULE_FILE \
+        GDK_PIXBUF_MODULE_FILE GDK_PIXBUF_MODULEDIR LOCPATH GTK_MODULES SNAP SNAP_NAME SNAP_REVISION
+fi
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+# journal des erreurs (le précédent est gardé en .old)
+LOG="$HOME/.cache/claude-desk/app.log"
+mkdir -p "$(dirname "$LOG")"
+[ -f "$LOG" ] && mv -f "$LOG" "$LOG.old"
+exec /usr/bin/python3 -c 'import sys; from claude_desk.app import main; sys.exit(main())' "$@" 2>"$LOG"
